@@ -1,0 +1,263 @@
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.page-head h2 {
+  margin: 4px 0 6px;
+  color:var(--navy);
+  font-size: 28px;
+}
+
+.page-head p {
+  margin: 0;
+  color:var(--muted);
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: .12em;
+  font-weight: 700;
+  color:var(--on-blue);
+}
+
+.actions,
+.row-actions,
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn {
+  border:0;
+  border-radius:9px;
+  padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.btn.primary {
+  background:#E63946;
+  color:#fff;
+}
+
+.btn.secondary {
+  background:var(--tint-blue);
+  color:var(--navy);
+}
+
+.btn.danger {
+  background:var(--tint-red);
+  color:var(--on-red);
+}
+
+.btn.small {
+  padding: 8px 11px;
+  font-size: 12px;
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  box-shadow: 0 4px 20px rgba(29, 53, 87, .04);
+  padding: 22px;
+}
+
+.notice {
+  color:var(--on-blue);
+  background:var(--tint-green);
+  margin-bottom: 16px;
+}
+
+.error-box {
+  color:var(--on-red);
+  background:var(--tint-red);
+  border-color:#f3c4c8;
+  margin-bottom: 16px;
+}
+
+.success-box {
+  color:var(--on-green);
+  background:var(--tint-green);
+  border-color:#c4e8e2;
+  margin-bottom: 16px;
+}
+
+.form-card {
+  margin-bottom: 20px;
+}
+
+.form-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.form-head h3 {
+  margin: 5px 0 0;
+  color:var(--navy);
+}
+
+.close-btn {
+  width: 38px;
+  height: 38px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--surface);
+  color:var(--navy);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-weight: 700;
+  color:var(--navy);
+  font-size: 14px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  box-sizing: border-box;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding: 12px;
+  background:var(--surface);
+  font: inherit;
+  color:var(--navy);
+  outline:none;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color:#457B9D;
+  box-shadow: 0 0 0 3px rgba(69, 123, 157, .10);
+}
+
+.form-actions {
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+.table {
+  width: 100%;
+  border-collapse:collapse;
+  min-width: 760px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 15px 16px;
+  border-bottom:1px solid var(--border);
+}
+
+.table th {
+  background:var(--bg-soft);
+  color:var(--navy);
+  font-size: 13px;
+}
+
+.table td {
+  color:#53657c;
+  font-size: 14px;
+}
+
+.table td strong {
+  color:var(--navy);
+}
+
+.badge {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius:999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.badge.donor {
+  background:var(--tint-green);
+  color:var(--on-green);
+}
+
+.badge.requester {
+  background:var(--tint-blue);
+  color:var(--on-blue);
+}
+
+.badge.admin {
+  background:var(--tint-purple);
+  color:var(--on-purple);
+}
+
+.empty {
+  text-align: center !important;
+  padding: 50px 20px !important;
+  color:var(--muted) !important;
+}
+
+@media (max-width: 900px) {
+
+  .page-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .row-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+}

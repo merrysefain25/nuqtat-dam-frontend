@@ -1,0 +1,25 @@
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" routerLink="/">Nuqtat Dam</a>
+
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/how-it-works" routerLinkActive="active">How It Works</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+    </div>
+
+    <div class="nav-actions">
+      <app-display-toggles></app-display-toggles>
+      <button *ngIf="isDonor" class="icon-button" type="button" aria-label="Notifications" (click)="goToNotifications()">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="icon-button" type="button" aria-label="Account" (click)="goToAccount()">
+        <span class="material-symbols-outlined">account_circle</span>
+      </button>
+      <button *ngIf="isLoggedIn" class="icon-button logout-button" type="button" aria-label="Logout" title="Logout" (click)="logout()">
+        <span class="material-symbols-outlined">logout</span>
+      </button>
+    </div>
+  </div>
+</nav>

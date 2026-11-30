@@ -1,0 +1,150 @@
+<div class="dashboard-shell">
+  <div class="dashboard-bg" aria-hidden="true">
+    <span class="dash-drop dash-drop-1">🩸</span>
+    <span class="dash-drop dash-drop-2">🩸</span>
+    <span class="dash-drop dash-drop-3">🩸</span>
+    <span class="dash-wave"></span>
+  </div>
+
+  <aside class="sidebar">
+
+    <!-- Brand -->
+    <a
+      class="brand"
+      routerLink="/"
+    >
+      Nuqtat Dam
+    </a>
+
+
+    <!-- Portal Title -->
+    <div class="portal-label">
+      {{ title }}
+    </div>
+
+    <p class="portal-subtitle">
+      {{ subtitle }}
+    </p>
+
+
+    <!-- Main Navigation -->
+    <nav
+      class="sidebar-nav"
+      aria-label="Dashboard navigation"
+    >
+
+      <a
+        *ngFor="let item of navItems"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.route === '/donor' || item.route === '/requester' || item.route === '/admin' }"
+      >
+
+        <span class="material-symbols-outlined">
+          {{ item.icon }}
+        </span>
+
+        <span>
+          {{ item.label }}
+        </span>
+
+      </a>
+
+    </nav>
+
+
+    <!-- Bottom Navigation -->
+    <div class="sidebar-bottom">
+
+      <!-- Profile -->
+      <a
+        [routerLink]="profileRoute"
+        routerLinkActive="active"
+      >
+
+        <span class="material-symbols-outlined">
+          account_circle
+        </span>
+
+        <span>
+          Profile
+        </span>
+
+      </a>
+
+
+      <!-- Logout -->
+      <button
+        type="button"
+        (click)="logout()"
+      >
+
+        <span class="material-symbols-outlined">
+          logout
+        </span>
+
+        <span>
+          Logout
+        </span>
+
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <!-- Main -->
+  <section class="dashboard-main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+
+      <div>
+
+        <span class="eyebrow">
+          SMART BLOOD BANK
+        </span>
+
+        <h1>
+          {{ title }}
+        </h1>
+
+      </div>
+
+
+      <div class="topbar-actions">
+
+        <button
+          *ngIf="role === 'donor' || role === 'admin'"
+          class="icon-button notification-button"
+          type="button"
+          [attr.aria-label]="role === 'admin' ? 'Messages' : 'Notifications'"
+          (click)="openNotifications()"
+          [attr.title]="role === 'admin' ? 'Messages' : 'Notifications'"
+        >
+          <span class="notification-badge" *ngIf="role === 'donor' && (notifications.unread$ | async) as unread">{{ unread > 9 ? '9+' : unread }}</span>
+          <span class="notification-badge" *ngIf="role === 'admin' && adminUnread">{{ adminUnread > 9 ? '9+' : adminUnread }}</span>
+          <span class="material-symbols-outlined">notifications</span>
+        </button>
+
+        <app-display-toggles></app-display-toggles>
+
+
+        <div class="avatar" data-no-i18n>{{ initials }}</div>
+
+      </div>
+
+    </header>
+
+
+    <!-- Page Content -->
+    <main class="dashboard-content">
+
+      <ng-content></ng-content>
+
+    </main>
+
+  </section>
+
+</div>

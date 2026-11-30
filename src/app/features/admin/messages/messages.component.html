@@ -1,0 +1,30 @@
+<app-dashboard-layout title="Admin Portal" subtitle="System Oversight" [navItems]="navItems">
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">SUPPORT</span>
+      <h2>Messages</h2>
+      <p>Messages sent from the public Contact page.</p>
+    </div>
+  </div>
+
+  <div class="card notice" style="background:var(--tint-red);color:var(--on-red)" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="card notice" *ngIf="loading">Loading messages...</div>
+  <div class="card empty" *ngIf="!loading && !messages.length && !errorMessage">No messages yet.</div>
+
+  <div class="card" style="margin-bottom:14px" *ngFor="let m of messages">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <strong>{{ m.name }}</strong>
+        <span class="muted"> · {{ m.email }}</span>
+        <span class="badge pending" style="margin-inline-start:8px" *ngIf="!m.isRead">New</span>
+      </div>
+      <span class="muted">{{ m.createdAt | date:'medium' }}</span>
+    </div>
+    <p style="white-space:pre-wrap;margin:12px 0">{{ m.message }}</p>
+    <div class="actions">
+      <a class="btn secondary" [href]="'mailto:' + m.email">Reply by email</a>
+      <button type="button" class="btn secondary" *ngIf="!m.isRead" (click)="markRead(m)">Mark as read</button>
+      <button type="button" class="btn secondary" (click)="remove(m)">Delete</button>
+    </div>
+  </div>
+</app-dashboard-layout>

@@ -1,0 +1,22 @@
+<router-outlet></router-outlet>
+<app-display-toggles class="floating" *ngIf="showFloatingToggles"></app-display-toggles>
+
+<div class="toast-stack" *ngIf="toasts.length > 0">
+  <div
+    class="toast"
+    *ngFor="let toast of toasts"
+    [class.toast-success]="toast.type === 'success'"
+    [class.toast-error]="toast.type === 'error'"
+    role="status"
+    (click)="dismissToast(toast.id)"
+  >
+    <span class="material-symbols-outlined toast-icon">
+      {{ toast.type === 'success' ? 'check_circle' : 'error' }}
+    </span>
+    <div class="toast-body">
+      <strong *ngIf="toast.title">{{ toast.title }}</strong>
+      <span>{{ toast.message }}</span>
+    </div>
+    <button type="button" class="toast-close" aria-label="Dismiss">✕</button>
+  </div>
+</div>

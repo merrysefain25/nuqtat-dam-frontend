@@ -1,0 +1,23 @@
+.navbar { position: sticky; top: 0; z-index: 50; width: 100%; background:var(--surface); border-bottom:1px solid var(--border); }
+.nav-inner { max-width: 1280px; height: 64px; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; }
+.brand { color:#e63946; text-decoration: none; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; }
+.nav-links { display: flex; align-items: stretch; gap: 24px; height: 100%; }
+.nav-links a { display: flex; align-items: center; color:var(--on-blue); text-decoration: none; font-family: Inter, sans-serif; font-size: 14px; font-weight: 600; border-bottom:2px solid transparent; }
+.nav-links a:hover, .nav-links a.active { color:#e63946; }
+.nav-links a.active { border-bottom-color:#e63946; }
+.nav-actions { display: flex; align-items: center; gap: 16px; }
+.icon-button { width: 36px; height: 36px; border:0; background:transparent; color:var(--on-blue); cursor: pointer; border-radius:8px; display: grid; place-items: center; }
+.icon-button:hover { color:#e63946; background:var(--bg-soft); }
+.material-symbols-outlined { font-size: 22px; }
+@media (max-width: 800px) { .nav-inner { padding: 0 20px; } .nav-links { display: none; } }
+
+
+/* Logged-in account actions */
+.logout-button {
+  transition: color .2s ease, background-color .2s ease, transform .2s ease;
+}
+.logout-button:hover {
+  color:#e63946;
+  background:var(--surface);
+  transform: translateX(2px);
+}
