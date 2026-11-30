@@ -1,8 +1,8 @@
-<nav class="navbar">
+<nav class="navbar" [class.open]="menuOpen">
   <div class="nav-inner">
     <a class="brand" routerLink="/">Nuqtat Dam</a>
 
-    <div class="nav-links">
+    <div class="nav-links" (click)="menuOpen = false">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
       <a routerLink="/about" routerLinkActive="active">About</a>
       <a routerLink="/how-it-works" routerLinkActive="active">How It Works</a>
@@ -10,6 +10,9 @@
     </div>
 
     <div class="nav-actions">
+      <button class="icon-button menu-toggle" type="button" aria-label="Menu" (click)="menuOpen = !menuOpen">
+        <span class="material-symbols-outlined">{{ menuOpen ? 'close' : 'menu' }}</span>
+      </button>
       <app-display-toggles></app-display-toggles>
       <button *ngIf="isDonor" class="icon-button" type="button" aria-label="Notifications" (click)="goToNotifications()">
         <span class="material-symbols-outlined">notifications</span>

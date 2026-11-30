@@ -9,6 +9,8 @@ import { AuthService } from '../../core/services/auth.service';
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent {
+  menuOpen = false;
+
   constructor(
     public authService: AuthService,
     private router: Router,

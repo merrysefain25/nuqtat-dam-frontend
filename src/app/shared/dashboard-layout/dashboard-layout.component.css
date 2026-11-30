@@ -605,3 +605,46 @@
 .notification-badge { position:absolute; top:-5px; inset-inline-end:-5px; min-width:18px; height:18px; padding:0 5px;
   border-radius:9px; background:var(--primary); color:#fff; font-size:11px; font-weight:700; line-height:18px; text-align:center;
   box-shadow:0 0 0 2px var(--surface); }
+
+
+/* =========================
+   Mobile (phones and small tablets): off-canvas sidebar
+========================= */
+.menu-button, .sidebar-backdrop { display: none; }
+
+@media (max-width: 800px) {
+  .menu-button { display: grid; flex: 0 0 42px; }
+  .topbar { gap: 10px; padding: 12px 14px; min-height: 68px; }
+  .topbar-title { flex: 1; min-width: 0; }
+  .topbar h1 { font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar .eyebrow { font-size: 10px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-actions { gap: 6px; flex: 0 0 auto; }
+  .topbar-actions .avatar { display: none; }
+  .topbar-actions .icon-button { width: 38px; height: 38px; }
+  .dashboard-content { padding: 18px 14px 36px; }
+
+  /* sidebar becomes a drawer with full labels */
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; inset-inline-start: 0;
+    width: min(280px, 82vw); flex-basis: auto; min-height: 0; height: 100%;
+    padding: 28px 18px 20px; overflow-y: auto; z-index: 200;
+    transform: translateX(-105%); transition: transform .25s ease;
+    animation: none; opacity: 1; box-shadow: none;
+  }
+  [dir='rtl'] .sidebar { transform: translateX(105%); }
+  .menu-open .sidebar { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,.25); }
+  .sidebar-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 150; background: rgba(15,23,42,.45);
+    opacity: 0; pointer-events: none; transition: opacity .25s ease;
+  }
+  .menu-open .sidebar-backdrop { opacity: 1; pointer-events: auto; }
+  .brand { font-size: 24px; padding: 0 12px; text-align: start; }
+  .brand::before { content: none; }
+  .portal-label, .portal-subtitle { font-size: inherit; }
+  .portal-label { font-size: 15px; }
+  .portal-subtitle { font-size: 12px; }
+  .sidebar-nav a, .sidebar-bottom a, .sidebar-bottom button { justify-content: flex-start; padding: 0 12px; }
+  .sidebar-nav a span:last-child, .sidebar-bottom a span:last-child, .sidebar-bottom button span:last-child { font-size: 14px; }
+  .sidebar-bottom { align-items: stretch; }
+  .sidebar-bottom .material-symbols-outlined { font-size: 20px; }
+}

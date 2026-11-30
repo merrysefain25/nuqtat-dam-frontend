@@ -1,4 +1,4 @@
-<div class="dashboard-shell">
+<div class="dashboard-shell" [class.menu-open]="menuOpen">
   <div class="dashboard-bg" aria-hidden="true">
     <span class="dash-drop dash-drop-1">🩸</span>
     <span class="dash-drop dash-drop-2">🩸</span>
@@ -6,7 +6,9 @@
     <span class="dash-wave"></span>
   </div>
 
-  <aside class="sidebar">
+  <div class="sidebar-backdrop" (click)="closeMenu()"></div>
+
+  <aside class="sidebar" (click)="onSidebarClick($event)">
 
     <!-- Brand -->
     <a
@@ -100,7 +102,11 @@
     <!-- Topbar -->
     <header class="topbar">
 
-      <div>
+      <button class="icon-button menu-button" type="button" aria-label="Menu" (click)="menuOpen = !menuOpen">
+        <span class="material-symbols-outlined">{{ menuOpen ? 'close' : 'menu' }}</span>
+      </button>
+
+      <div class="topbar-title">
 
         <span class="eyebrow">
           SMART BLOOD BANK

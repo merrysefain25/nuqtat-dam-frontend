@@ -803,3 +803,12 @@
 [data-theme="dark"] .password-eye-btn:hover {
   color:#94a3b8;
 }
+/* Mobile: stop grid children from forcing horizontal overflow */
+.auth-card-container { min-width: 0; }
+.auth-form-column { min-width: 0; box-sizing: border-box; }
+@media (max-width: 960px) {
+  .auth-card-container { grid-template-columns: minmax(0, 1fr); width: 100%; }
+}
+@media (max-width: 640px) {
+  .tab-btn { padding: 7px 10px; }
+}

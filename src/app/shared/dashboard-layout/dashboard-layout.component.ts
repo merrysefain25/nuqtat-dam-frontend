@@ -31,6 +31,13 @@ export class DashboardLayoutComponent implements OnInit {
   ) {}
 
   adminUnread = 0;
+  menuOpen = false;
+
+  closeMenu(): void { this.menuOpen = false; }
+
+  onSidebarClick(e: Event): void {
+    if ((e.target as HTMLElement).closest('a, button')) this.menuOpen = false;
+  }
 
   get role(): string | null { return this.authService.getRole(); }
 
